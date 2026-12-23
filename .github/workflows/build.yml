@@ -1,0 +1,149 @@
+# VERDANT-IX CI: the ONLY place anything is installed, type-checked, tested or packaged.
+# You never need Node.js, npm, .NET, Rust or Android Studio on your own computer:
+#   push (or Actions -> build -> Run workflow) -> download the artifacts from the run page.
+#
+# Artifacts per run:
+#   verdant-ix-windows-installer   NSIS setup .exe (+ portable verdant-ix.exe)
+#   verdant-ix-android-debug       debug .apk  (installs directly on a phone: allow "unknown sources")
+#   verdant-ix-android-release     release .apk (signed if the ANDROID_* secrets exist, else unsigned)
+#   verdant-ix-web                 the static build (dist/)
+#   verdant-ix-test-reports        unit + e2e + dotnet results
+#
+# Gate-then-package discipline: https://github.com/instax-dutta/FactorYG
+# Release workflow shape: https://github.com/Maaack/Godot-Game-Template , https://github.com/tettethu/VibeGame
+name: build
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # tag builds attach the installers to a GitHub Release
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: typecheck + unit tests + vite build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Contract drift check (TS -> C# catalog + fixtures must be committed)
+        run: |
+          npm run gen:contract
+          git diff --exit-code -- csharp tests/fixtures || { echo "::error::Run 'npm run gen:contract' and commit the result."; exit 1; }
+      - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        with: { name: verdant-ix-web, path: dist, retention-days: 14 }
+
+  e2e:
+    name: browser tests (WebGL, 9:16)
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=windows-pc-portrait --project=android-pixel7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verdant-ix-test-reports, path: test-results, retention-days: 14, if-no-files-found: ignore }
+
+  dotnet:
+    name: C# persistence tests
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet test csharp/Verdant.Persistence.Tests --logger "trx;LogFileName=dotnet.trx" --results-directory dotnet-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verdant-ix-dotnet-results, path: dotnet-results, retention-days: 14, if-no-files-found: ignore }
+
+  windows-exe:
+    name: Windows .exe (NSIS installer)
+    needs: [verify, dotnet]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: npm ci
+      - run: npx tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdant-ix-windows-installer
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/verdant-ix.exe
+          if-no-files-found: error
+
+  android-apk:
+    name: Android APK (debug + release, Capacitor 7)
+    needs: [verify, dotnet]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run android:sync
+      - name: Gradle debug + release
+        run: chmod +x gradlew && ./gradlew assembleDebug assembleRelease --no-daemon
+        working-directory: android
+      - name: Sign release APK (only when the keystore secrets are set)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+          cd android/app/build/outputs/apk/release
+          ls
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ]; then
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            "$BT/zipalign" -f -p 4 app-release-unsigned.apk aligned.apk
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out app-release-signed.apk aligned.apk
+            rm -f aligned.apk "$RUNNER_TEMP/release.jks"
+            echo "Signed release APK produced."
+          else
+            echo "No signing secrets: leaving the release APK unsigned (debug APK is the one to sideload)."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdant-ix-android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdant-ix-android-release
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  release:
+    name: GitHub Release (tags only)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows-exe, android-apk, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: 'verdant-ix-{windows-installer,android-debug,android-release}', merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: out/**, generate_release_notes: true }

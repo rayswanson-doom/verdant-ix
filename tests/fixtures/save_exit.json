@@ -1,0 +1,6 @@
+{
+  "v": 3,
+  "savedAt": 1766000000000,
+  "checksum": "3aae6cb7",
+  "data": "{\"player\":{\"x\":230,\"z\":1130,\"hp\":72,\"maxHp\":100},\"ex\":{\"floor\":5,\"node\":\"f5.edge\",\"energy\":54.5,\"inventory\":[\"salvaged_blade\",\"buckler_shield\",\"rain_shield\",\"ration\",\"ration\",\"copper_wire\",\"rope\",\"relay_key\"],\"equip\":{\"weapon\":\"salvaged_blade\",\"offhand\":\"rain_shield\",\"body\":null,\"tool\":null},\"warmth\":38,\"flags\":[\"vines_cut\",\"bridge_lowered\",\"gate_open\",\"forest_reached\"],\"taken\":[\"chest0\",\"coil0\",\"alcove0\",\"landing0\",\"winch\",\"crate1\",\"chest1\"],\"restored\":[true,true,true,true,true],\"seen\":[\"enter.1\",\"enter.2\"],\"phase\":\"free\",\"objective\":\"\",\"walked\":4210.5},\"tier\":0,\"playtimeMs\":183000,\"flags\":{\"introSeen\":true}}"
+}

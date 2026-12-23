@@ -1,0 +1,6 @@
+{
+  "v": 2,
+  "savedAt": 1766000000000,
+  "checksum": "09dd9baf",
+  "data": "{\"player\":{\"x\":230,\"z\":1130,\"hp\":72,\"maxHp\":100},\"ex\":{\"floor\":2,\"node\":\"f2.c\",\"energy\":54.5,\"inventory\":[\"ration\",\"brass_gear\"],\"taken\":[\"chest0\",\"coil0\",\"alcove0\",\"landing0\",\"winch\",\"crate1\",\"chest1\"],\"restored\":[true,true,false,false,false],\"seen\":[\"enter.1\",\"enter.2\"],\"phase\":\"free\",\"objective\":\"\",\"walked\":4210.5},\"tier\":0,\"playtimeMs\":183000,\"flags\":{\"introSeen\":true}}"
+}

@@ -1,0 +1,214 @@
+{
+  "kaelen": {
+    "stack": [
+      {
+        "file": "kaelen/stack_0.png",
+        "w": 147,
+        "h": 55,
+        "y": 65,
+        "x": 309
+      },
+      {
+        "file": "kaelen/stack_1.png",
+        "w": 147,
+        "h": 91,
+        "y": 146,
+        "x": 306
+      },
+      {
+        "file": "kaelen/stack_2.png",
+        "w": 177,
+        "h": 95,
+        "y": 260,
+        "x": 298
+      },
+      {
+        "file": "kaelen/stack_3.png",
+        "w": 177,
+        "h": 94,
+        "y": 377,
+        "x": 295
+      },
+      {
+        "file": "kaelen/stack_4.png",
+        "w": 185,
+        "h": 94,
+        "y": 493,
+        "x": 289
+      },
+      {
+        "file": "kaelen/stack_5.png",
+        "w": 192,
+        "h": 95,
+        "y": 609,
+        "x": 291
+      },
+      {
+        "file": "kaelen/stack_6.png",
+        "w": 133,
+        "h": 106,
+        "y": 726,
+        "x": 310
+      }
+    ],
+    "walk": [
+      {
+        "file": "kaelen/walk_0.png",
+        "w": 106,
+        "h": 215
+      },
+      {
+        "file": "kaelen/walk_1.png",
+        "w": 106,
+        "h": 215
+      },
+      {
+        "file": "kaelen/walk_2.png",
+        "w": 106,
+        "h": 215
+      },
+      {
+        "file": "kaelen/walk_3.png",
+        "w": 106,
+        "h": 215
+      },
+      {
+        "file": "kaelen/walk_4.png",
+        "w": 106,
+        "h": 215
+      },
+      {
+        "file": "kaelen/walk_5.png",
+        "w": 106,
+        "h": 215
+      }
+    ],
+    "poseColumnsDetected": 2,
+    "poses": [
+      {
+        "file": "kaelen/pose_0.png",
+        "w": 200,
+        "h": 199,
+        "name": "guard"
+      },
+      {
+        "file": "kaelen/pose_1.png",
+        "w": 200,
+        "h": 199,
+        "name": "strike"
+      },
+      {
+        "file": "kaelen/pose_2.png",
+        "w": 200,
+        "h": 199,
+        "name": "ready"
+      },
+      {
+        "file": "kaelen/pose_3.png",
+        "w": 200,
+        "h": 199,
+        "name": "brace"
+      }
+    ]
+  },
+  "raechal": {
+    "layers": [
+      {
+        "file": "raechal/layer_0.png",
+        "w": 110,
+        "h": 68
+      },
+      {
+        "file": "raechal/layer_1.png",
+        "w": 118,
+        "h": 75
+      },
+      {
+        "file": "raechal/layer_2.png",
+        "w": 314,
+        "h": 78
+      },
+      {
+        "file": "raechal/layer_3.png",
+        "w": 354,
+        "h": 82
+      },
+      {
+        "file": "raechal/layer_4.png",
+        "w": 366,
+        "h": 78
+      },
+      {
+        "file": "raechal/layer_5.png",
+        "w": 371,
+        "h": 85
+      },
+      {
+        "file": "raechal/layer_6.png",
+        "w": 389,
+        "h": 113
+      }
+    ],
+    "wrist": [
+      {
+        "file": "raechal/wrist_0.png",
+        "w": 314,
+        "h": 141
+      },
+      {
+        "file": "raechal/wrist_1.png",
+        "w": 310,
+        "h": 154
+      },
+      {
+        "file": "raechal/wrist_2.png",
+        "w": 314,
+        "h": 108
+      },
+      {
+        "file": "raechal/wrist_3.png",
+        "w": 307,
+        "h": 170
+      }
+    ],
+    "stateColumnsDetected": 4,
+    "states": [
+      {
+        "file": "raechal/state_0.png",
+        "w": 109,
+        "h": 109
+      },
+      {
+        "file": "raechal/state_1.png",
+        "w": 96,
+        "h": 111
+      },
+      {
+        "file": "raechal/state_2.png",
+        "w": 109,
+        "h": 125
+      },
+      {
+        "file": "raechal/state_3.png",
+        "w": 119,
+        "h": 119
+      },
+      {
+        "file": "raechal/state_4.png",
+        "w": 148,
+        "h": 159
+      }
+    ]
+  },
+  "ruins": {
+    "1": "ruins/ruins_1.jpg",
+    "2": "ruins/ruins_2.jpg",
+    "3": "ruins/ruins_3.jpg",
+    "4": "ruins/ruins_4.jpg",
+    "5": "ruins/ruins_5.jpg",
+    "6": "ruins/ruins_6.jpg",
+    "7": "ruins/ruins_7.jpg"
+  },
+  "worldMap": "world_map.jpg",
+  "towerExploded": "ruins/tower_exploded.jpg"
+}

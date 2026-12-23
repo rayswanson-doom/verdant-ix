@@ -1,0 +1,6 @@
+{
+  "v": 3,
+  "savedAt": 1766000000000,
+  "checksum": "6ad3c0ea",
+  "data": "{\"player\":{\"x\":230,\"z\":1130,\"hp\":72,\"maxHp\":100},\"ex\":{\"floor\":99,\"node\":\"nope\",\"energy\":500,\"inventory\":[\"x\",\"ration\",\"salvaged_blade\"],\"equip\":{\"weapon\":\"rope\",\"offhand\":\"salvaged_blade\",\"body\":null,\"tool\":null},\"warmth\":-5,\"flags\":[\"x\",\"gate_open\"],\"taken\":[\"chest0\",\"coil0\",\"alcove0\",\"landing0\",\"winch\",\"crate1\",\"chest1\"],\"restored\":[true,true,false,false,false],\"seen\":[\"enter.1\",\"enter.2\"],\"phase\":\"free\",\"objective\":\"\",\"walked\":4210.5},\"tier\":0,\"playtimeMs\":183000,\"flags\":{\"introSeen\":true}}"
+}

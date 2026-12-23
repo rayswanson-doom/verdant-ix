@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "savedAt": 1766000000000,
+  "checksum": "dd8ed9d1",
+  "data": "{\"player\":{\"x\":230,\"z\":1130,\"hp\":72,\"maxHp\":100},\"tier\":0,\"playtimeMs\":183000,\"flags\":{\"introSeen\":true}}"
+}

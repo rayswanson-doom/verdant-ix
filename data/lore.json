@@ -1,0 +1,14 @@
+{
+  "_note": "Placeholder codex text derived from region names on the concept world map. Replace with canon lore.",
+  "entries": [
+    { "id": "castle-ruins", "title": "Castle Ruins", "text": "A moated keep stacked in tiers, half swallowed by forest. A relay dish still crowns its spire." },
+    { "id": "overgrown-forest", "title": "Overgrown Forest", "text": "Roots and rain reclaim the old roads between the ruins and the basin." },
+    { "id": "verdant-basin", "title": "Verdant Basin & Verdant-IX", "text": "A green settlement ring around a sealed, glowing vault in the mountainside." },
+    { "id": "tectonic-crags", "title": "Tectonic Crags", "text": "Fissured stone and molten veins; domed forges glow in the dark." },
+    { "id": "solstice-spire", "title": "Solstice Spire", "text": "A sun-baked mesa of standing obelisks that hum when light crosses them." },
+    { "id": "aether-reach", "title": "Aether Reach", "text": "Wind-carved cliffs where spiral towers spin captive storms." },
+    { "id": "fauna-wilds", "title": "Fauna Wilds", "text": "Horned totems mark the hunting grounds of the wild tribes." },
+    { "id": "blight-hollow", "title": "Blight Hollow", "text": "Hooded figures tend a sickly green glow beneath dead trees." },
+    { "id": "high-alpine-peaks", "title": "High Alpine Peaks", "text": "Snowbound summits, and something tall and metallic standing among them." }
+  ]
+}

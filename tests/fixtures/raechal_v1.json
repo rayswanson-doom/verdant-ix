@@ -1,0 +1,16 @@
+{
+  "boots": 3,
+  "resets": 2,
+  "firstSeen": 1766000000000,
+  "lastSeen": 1766000001000,
+  "learned": [
+    "move",
+    "inspect"
+  ],
+  "endings": 1,
+  "notes": [
+    "rain_shield",
+    "nope"
+  ],
+  "carried": "salvaged_blade"
+}
