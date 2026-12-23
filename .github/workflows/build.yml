@@ -99,7 +99,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with: { distribution: temurin, java-version: 21 }
       # The action's default package list contains the retired 'tools' package, which makes sdkmanager fail.
       - uses: android-actions/setup-android@v3
         with:
