@@ -100,7 +100,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
+      # The action's default package list contains the retired 'tools' package, which makes sdkmanager fail.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: npm ci
       - run: npm run android:sync
       - name: Gradle debug + release
